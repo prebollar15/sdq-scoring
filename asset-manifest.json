@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/sdq-scoring/static/css/main.945bd312.css",
-    "main.js": "/sdq-scoring/static/js/main.b506626d.js",
+    "main.js": "/sdq-scoring/static/js/main.3ba256e5.js",
     "static/js/787.7e45e5b2.chunk.js": "/sdq-scoring/static/js/787.7e45e5b2.chunk.js",
     "index.html": "/sdq-scoring/index.html",
     "main.945bd312.css.map": "/sdq-scoring/static/css/main.945bd312.css.map",
-    "main.b506626d.js.map": "/sdq-scoring/static/js/main.b506626d.js.map",
+    "main.3ba256e5.js.map": "/sdq-scoring/static/js/main.3ba256e5.js.map",
     "787.7e45e5b2.chunk.js.map": "/sdq-scoring/static/js/787.7e45e5b2.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.945bd312.css",
-    "static/js/main.b506626d.js"
+    "static/js/main.3ba256e5.js"
   ]
 }
