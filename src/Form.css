@@ -1,16 +1,60 @@
+body {
+  background-color: #f1f3f5;
+}
+
+.form-wrapper {
+  max-width: 864px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  box-sizing: border-box;
+}
+
+.form-header {
+  padding: 0 2rem;
+  text-align: left;
+  color: #2c3e50;
+}
+
+.form-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.9rem;
+}
+
+.form-description p {
+  margin: 0 0 0.75rem;
+  max-width: 70ch;
+  color: #5a6772;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.form-description p:first-child {
+  font-size: 1.05rem;
+  color: #2c3e50;
+}
+
 form {
-  max-width: 800px;
-  margin: 2rem auto;
+  margin: 1.5rem auto 0;
   padding: 2rem;
   background-color: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 .profile-selector {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   text-align: left;
-  padding: 1.5rem;
+  padding: 1rem 1.25rem;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   background-color: #f8f9fa;
@@ -23,10 +67,21 @@ form {
   font-weight: 600;
 }
 
+.profile-selector label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
 .profile-selector select {
+  flex: 1 1 200px;
+  font-weight: 400;
   width: 100%;
   max-width: 300px;
-  padding: 12px 12px 12px 12px;
+  padding: 10px 12px;
   font-size: 16px;
   border: 2px solid #e0e0e0;
   border-radius: 6px;
@@ -56,7 +111,7 @@ form {
 
 /* Questionnaire: one compact row per item, answers in columns like the paper form */
 .questionnaire {
-  --answer-col: 104px;
+  --answer-col: 116px;
   margin-bottom: 1.5rem;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
@@ -70,6 +125,7 @@ form {
 }
 
 .questionnaire-header {
+  border-left: 4px solid transparent;
   position: sticky;
   top: 0;
   z-index: 1;
@@ -89,8 +145,19 @@ form {
 }
 
 .questionnaire-header .questionnaire-header-question {
-  justify-content: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
   padding-left: 1rem;
+  padding-right: 0.75rem;
+}
+
+.progress-count {
+  font-weight: 500;
+  font-size: 0.8rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
 }
 
 .question-row {
@@ -101,6 +168,10 @@ form {
 
 .question-row:nth-of-type(odd) {
   background-color: #f8f9fa;
+}
+
+.question-row:hover {
+  background-color: #eef4fb;
 }
 
 .question-row:last-child {
@@ -134,7 +205,7 @@ form {
 }
 
 .option-cell:hover {
-  background-color: #e7f1ff;
+  background-color: #dbe9fb;
 }
 
 .option-cell:has(input:checked) {
@@ -178,12 +249,41 @@ form {
 
 /* Phones: question on its own line, the three answers as a labelled button row beneath it */
 @media (max-width: 600px) {
-  form {
-    padding: 1rem;
-    margin: 1rem auto;
+  .form-wrapper {
+    padding: 1.25rem 0.5rem 2rem;
   }
 
+  .form-header {
+    padding: 0 0.5rem;
+  }
+
+  .form-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .form-description p {
+    font-size: 0.85rem;
+  }
+
+  form {
+    padding: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .button-container button {
+    flex: 1;
+  }
+
+  .score-container {
+    padding: 1.25rem 0.75rem;
+  }
+
+  /* Keep a slim sticky bar with the progress count; option names sit on the buttons */
   .questionnaire-header {
+    grid-template-columns: 1fr;
+  }
+
+  .questionnaire-header span:not(.questionnaire-header-question):not(.progress-count) {
     display: none;
   }
 
@@ -204,8 +304,9 @@ form {
 
   .option-cell {
     flex-direction: column;
-    gap: 0.3rem;
-    padding: 0.5rem 0.25rem;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    padding: 0.4rem 0.25rem;
     border: 1px solid #ced4da;
     border-radius: 6px;
     background-color: #ffffff;
@@ -223,7 +324,8 @@ form {
     overflow: visible;
     clip: auto;
     white-space: normal;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
+    line-height: 1.2;
     color: #4a5568;
     text-align: center;
   }
@@ -232,7 +334,7 @@ form {
 .button-container {
   display: flex;
   gap: 1rem;
-  margin: 2.5rem 0;
+  margin: 2rem 0;
   justify-content: center;
 }
 
@@ -246,12 +348,17 @@ button[type="submit"],
   font-size: 16px;
   font-weight: 500;
   transition: all 0.2s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 button[type="submit"] {
   background-color: #007bff;
+  min-width: 140px;
+}
+
+button[type="submit"]:focus-visible,
+.start-over-button:focus-visible {
+  outline: 3px solid #80bdff;
+  outline-offset: 2px;
 }
 
 button[type="submit"]:hover {
@@ -261,11 +368,13 @@ button[type="submit"]:hover {
 }
 
 .start-over-button {
-  background-color: #dc3545;
+  background-color: #ffffff;
+  color: #dc3545 !important;
+  box-shadow: inset 0 0 0 1px #dc3545;
 }
 
 .start-over-button:hover {
-  background-color: #c82333;
+  background-color: #fff5f5;
   transform: translateY(-1px);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -317,6 +426,21 @@ button[type="submit"]:hover {
 .score-item:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.score-item-total {
+  grid-column: 1 / -1;
+  background-color: #2c3e50;
+}
+
+.score-item-total .score-label {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.score-item-total .score-value {
+  background-color: #ffffff;
+  color: #2c3e50;
 }
 
 .score-label {

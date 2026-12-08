@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { questions } from './data/questions';
 import { calculateScore } from './utils/scoreCalculator';
 import ProfileSelector from './components/ProfileSelector';
@@ -11,10 +11,20 @@ function Form() {
   const [error, setError] = useState(null);
   const [profile, setProfile] = useState('');
   const [showErrors, setShowErrors] = useState(false);
+  const resultsRef = useRef(null);
+  const answeredCount = Object.keys(answers).length;
+
+  // Bring the results into view once they are calculated
+  useEffect(() => {
+    if (Object.keys(score).length > 0 && resultsRef.current) {
+      resultsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [score]);
 
   const handleChange = (e, question) => {
     const newAnswers = { ...answers, [question]: e.target.value };
     setAnswers(newAnswers);
+    if (error && Object.keys(newAnswers).length === questions.length) setError(null);
   };
 
   const handleProfileChange = (e) => {
@@ -33,12 +43,21 @@ function Form() {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (Object.keys(answers).length !== questions.length) {
-      setError("Please answer all questions before submitting");
+      const missing = questions.length - Object.keys(answers).length;
+      setError(`Please answer all questions before submitting (${missing} left, highlighted in red)`);
       setShowErrors(true);
+      const firstMissing = questions.find((q) => answers[q.question] === undefined);
+      const row = firstMissing && document.getElementById(`question-${firstMissing.num}-text`);
+      if (row) {
+        row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const input = document.querySelector(`input[name="question-${firstMissing.num}"]`);
+        if (input) input.focus({ preventScroll: true });
+      }
       return;
     }
     if (!profile) {
       setError("Please select a profile before submitting");
+      document.querySelector('.profile-selector select')?.focus();
       return;
     }
     setError(null);
@@ -91,7 +110,10 @@ function Form() {
 
         <div className="questionnaire">
           <div className="questionnaire-header" aria-hidden="true">
-            <span className="questionnaire-header-question">Question</span>
+            <span className="questionnaire-header-question">
+              Question
+              <span className="progress-count">{answeredCount} / {questions.length} answered</span>
+            </span>
             {questions[0].options.map((option) => (
               <span key={option.label}>{option.label}</span>
             ))}
@@ -108,7 +130,7 @@ function Form() {
           ))}
         </div>
 
-        {error && <p className="error-message">{error}</p>}
+        {error && <p className="error-message" role="alert">{error}</p>}
 
         <div className="button-container">
           <button type="submit">Submit</button>
@@ -116,7 +138,7 @@ function Form() {
         </div>
 
         {Object.keys(score).length > 0 && (
-          <div className="score-container">
+          <div className="score-container" ref={resultsRef}>
             <h2>Assessment Results</h2>
             <div className="profile-info">
               <span className="profile-label">Profile:</span>
@@ -124,7 +146,10 @@ function Form() {
             </div>
             <div className="score-grid">
               {Object.entries(score).map(([category, value]) => (
-                <div key={category} className="score-item">
+                <div
+                  key={category}
+                  className={`score-item${category === 'total_difficulty' ? ' score-item-total' : ''}`}
+                >
                   <span className="score-label">{formatCategoryName(category)}</span>
                   <span className="score-value">{value}</span>
                 </div>
