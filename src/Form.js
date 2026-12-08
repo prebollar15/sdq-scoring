@@ -89,16 +89,24 @@ function Form() {
           onProfileChange={handleProfileChange}
         />
 
-        {questions.map((question) => (
-          <Question
-            key={question.num}
-            question={question}
-            onChange={handleChange}
-            value={answers[question.question]}
-            profile={profile}
-            isError={showErrors && !isQuestionAnswered(question)}
-          />
-        ))}
+        <div className="questionnaire">
+          <div className="questionnaire-header" aria-hidden="true">
+            <span className="questionnaire-header-question">Question</span>
+            {questions[0].options.map((option) => (
+              <span key={option.label}>{option.label}</span>
+            ))}
+          </div>
+          {questions.map((question) => (
+            <Question
+              key={question.num}
+              question={question}
+              onChange={handleChange}
+              value={answers[question.question]}
+              profile={profile}
+              isError={showErrors && !isQuestionAnswered(question)}
+            />
+          ))}
+        </div>
 
         {error && <p className="error-message">{error}</p>}
 

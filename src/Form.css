@@ -54,52 +54,179 @@ form {
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
 
-.question-container {
+/* Questionnaire: one compact row per item, answers in columns like the paper form */
+.questionnaire {
+  --answer-col: 104px;
   margin-bottom: 1.5rem;
-  padding: 1.5rem;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  background-color: #ffffff;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.question-container:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+.questionnaire-header,
+.question-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, var(--answer-col));
+  align-items: stretch;
 }
 
-.question-text {
+.questionnaire-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #2c3e50;
+  color: #ffffff;
+  font-size: 0.85rem;
   font-weight: 600;
-  margin-bottom: 1rem;
-  color: #2c3e50;
-  font-size: 1.1rem;
-  line-height: 1.4;
+  text-align: center;
+  border-radius: 7px 7px 0 0;
 }
 
-.options-container {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.option-label {
+.questionnaire-header span {
+  padding: 0.6rem 0.25rem;
   display: flex;
   align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 6px;
-  transition: background-color 0.2s ease;
+  justify-content: center;
 }
 
-.option-label:hover {
+.questionnaire-header .questionnaire-header-question {
+  justify-content: flex-start;
+  padding-left: 1rem;
+}
+
+.question-row {
+  border-top: 1px solid #e9ecef;
+  border-left: 4px solid transparent;
+  background-color: #ffffff;
+}
+
+.question-row:nth-of-type(odd) {
   background-color: #f8f9fa;
 }
 
-.option-text {
-  margin-left: 8px;
-  color: #4a5568;
+.question-row:last-child {
+  border-radius: 0 0 7px 7px;
+}
+
+.question-text {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  color: #2c3e50;
   font-size: 1rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.question-num {
+  flex: 0 0 1.6rem;
+  font-weight: 600;
+  color: #6c757d;
+}
+
+.option-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-left: 1px solid #e9ecef;
+  transition: background-color 0.15s ease;
+}
+
+.option-cell:hover {
+  background-color: #e7f1ff;
+}
+
+.option-cell:has(input:checked) {
+  background-color: #d0e4ff;
+}
+
+.option-cell:has(input:focus-visible) {
+  outline: 3px solid #007bff;
+  outline-offset: -3px;
+}
+
+.option-cell input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #007bff;
+}
+
+/* Column headers carry the option names on wide screens; keep them for screen readers */
+.option-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.question-row.error-state {
+  border-left-color: #dc3545;
+  background-color: #fff5f5;
+}
+
+.question-row.error-state .question-num {
+  color: #dc3545;
+}
+
+/* Phones: question on its own line, the three answers as a labelled button row beneath it */
+@media (max-width: 600px) {
+  form {
+    padding: 1rem;
+    margin: 1rem auto;
+  }
+
+  .questionnaire-header {
+    display: none;
+  }
+
+  .question-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+    padding: 0.6rem 0.6rem 0.75rem;
+  }
+
+  .question-row:first-of-type {
+    border-top: none;
+  }
+
+  .question-text {
+    grid-column: 1 / -1;
+    padding: 0 0 0.25rem;
+  }
+
+  .option-cell {
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.5rem 0.25rem;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    background-color: #ffffff;
+  }
+
+  .option-cell:has(input:checked) {
+    border-color: #007bff;
+  }
+
+  .option-text {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font-size: 0.8rem;
+    color: #4a5568;
+    text-align: center;
+  }
 }
 
 .button-container {
@@ -204,18 +331,6 @@ button[type="submit"]:hover {
   padding: 0.5rem 1rem;
   background-color: #f8f9fa;
   border-radius: 4px;
-}
-
-.question-container.error-state {
-  border-color: #dc3545;
-  background-color: #fff5f5;
-  animation: shake 0.5s ease-in-out;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
 }
 
 .profile-info {
