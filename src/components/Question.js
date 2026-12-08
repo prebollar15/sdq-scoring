@@ -1,9 +1,14 @@
 import React from 'react';
 
-const Question = ({ question, onChange, value }) => {
+const Question = ({ question, onChange, value, profile }) => {
+  const displayText =
+    profile === 'student' && question.studentQuestion
+      ? question.studentQuestion
+      : question.question;
+
   return (
     <div className="question-container">
-      <p className="question-text">{question.num}. {question.question}</p>
+      <p className="question-text">{question.num}. {displayText}</p>
       <div className="options-container">
         {question.options.map((option, i) => (
           <label key={i} className="option-label">

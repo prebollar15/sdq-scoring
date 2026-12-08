@@ -2,6 +2,7 @@ export const questions = [
   {
     num: '1',
     question: 'Considerate of other peoples feelings',
+    studentQuestion: "I try to be nice to other people. I care about their feelings",
     category: 'prosocial',
     options: [
       { label: 'Not True', value: 0 },
@@ -12,6 +13,7 @@ export const questions = [
   {
     num: '2',
     question: 'Restless, overactive, cannot stay still for long',
+    studentQuestion: "I am restless, I cannot stay still for long",
     category: 'hyperactivity',
     options: [
       { label: 'Not True', value: 0 },
@@ -22,6 +24,7 @@ export const questions = [
   {
     num: '3',
     question: 'Often complains of headaches, stomach-aches or sickness',
+    studentQuestion: "I get a lot of headaches, stomach-aches or sickness",
     category: 'emotional',
     options: [
       { label: 'Not True', value: 0 },
@@ -32,6 +35,7 @@ export const questions = [
   {
     num: '4',
     question: 'Shares readily with other youth, for example pencils, books, food',
+    studentQuestion: "I usually share with others, for example CD's, games, food",
     category: 'prosocial',
     options: [
       { label: 'Not True', value: 0 },
@@ -42,6 +46,7 @@ export const questions = [
   {
     num: '5',
     question: 'Often loses temper',
+    studentQuestion: "I get very angry and often lose my temper",
     category: 'conduct_problems',
     options: [
       { label: 'Not True', value: 0 },
@@ -52,6 +57,7 @@ export const questions = [
   {
     num: '6',
     question: 'Would rather be alone than with other youth',
+    studentQuestion: "I would rather be alone than with people of my age",
     category: 'peer_problems',
     options: [
       { label: 'Not True', value: 0 },
@@ -62,6 +68,7 @@ export const questions = [
   {
     num: '7',
     question: 'Generally well behaved, usually does what adults request',
+    studentQuestion: "I usually do as I am told",
     category: 'conduct_problems',
     options: [
       { label: 'Not True', value: 2 },
@@ -72,6 +79,7 @@ export const questions = [
   {
     num: '8',
     question: 'Many worries or often seems worried',
+    studentQuestion: "I worry a lot",
     category: 'emotional',
     options: [
       { label: 'Not True', value: 0 },
@@ -82,6 +90,7 @@ export const questions = [
   {
     num: '9',
     question: 'Helpful if someone is hurt, upset or feeling ill',
+    studentQuestion: "I am helpful if someone is hurt, upset or feeling ill",
     category: 'prosocial',
     options: [
       { label: 'Not True', value: 0 },
@@ -92,6 +101,7 @@ export const questions = [
   {
     num: '10',
     question: 'Constantly fidgeting or squirming',
+    studentQuestion: "I am constantly fidgeting or squirming",
     category: 'hyperactivity',
     options: [
       { label: 'Not True', value: 0 },
@@ -102,6 +112,7 @@ export const questions = [
   {
     num: '11',
     question: 'Has at least one good friend',
+    studentQuestion: "I have one good friend or more",
     category: 'peer_problems',
     options: [
       { label: 'Not True', value: 2 },
@@ -112,6 +123,7 @@ export const questions = [
   {
     num: '12',
     question: 'Often fights with other youth or bullies them',
+    studentQuestion: "I fight a lot. I can make other people do what I want",
     category: 'conduct_problems',
     options: [
       { label: 'Not True', value: 0 },
@@ -122,6 +134,7 @@ export const questions = [
   {
     num: '13',
     question: 'Often unhappy, depressed or tearful',
+    studentQuestion: "I am often unhappy, depressed or tearful",
     category: 'emotional',
     options: [
       { label: 'Not True', value: 0 },
@@ -132,6 +145,7 @@ export const questions = [
   {
     num: '14',
     question: 'Generally liked by other youth',
+    studentQuestion: "Other people my age generally like me",
     category: 'peer_problems',
     options: [
       { label: 'Not True', value: 2 },
@@ -142,6 +156,7 @@ export const questions = [
   {
     num: '15',
     question: 'Easily distracted, concentration wanders',
+    studentQuestion: "I am easily distracted, I find it difficult to concentrate",
     category: 'hyperactivity',
     options: [
       { label: 'Not True', value: 0 },
@@ -152,6 +167,7 @@ export const questions = [
   {
     num: '16',
     question: 'Nervous in new situations, easily loses confidence',
+    studentQuestion: "I am nervous in new situations. I easily lose confidence",
     category: 'emotional',
     options: [
       { label: 'Not True', value: 0 },
@@ -162,6 +178,7 @@ export const questions = [
   {
     num: '17',
     question: 'Kind to younger children',
+    studentQuestion: "I am kind to younger children",
     category: 'prosocial',
     options: [
       { label: 'Not True', value: 0 },
@@ -172,6 +189,7 @@ export const questions = [
   {
     num: '18',
     question: 'Often lies or cheats',
+    studentQuestion: "I am often accused of lying or cheating",
     category: 'conduct_problems',
     options: [
       { label: 'Not True', value: 0 },
@@ -182,6 +200,7 @@ export const questions = [
   {
     num: '19',
     question: 'Picked on or bullied by other youth',
+    studentQuestion: "Other children or young people pick on me or bully me",
     category: 'peer_problems',
     options: [
       { label: 'Not True', value: 0 },
@@ -192,6 +211,7 @@ export const questions = [
   {
     num: '20',
     question: 'Often offers to help others(parents, teachers, children)',
+    studentQuestion: "I often offer to help others (parents, teachers, children)",
     category: 'prosocial',
     options: [
       { label: 'Not True', value: 0 },
@@ -202,6 +222,7 @@ export const questions = [
   {
     num: '21',
     question: 'Thinks things out before acting',
+    studentQuestion: "I think before I do things",
     category: 'hyperactivity',
     options: [
       { label: 'Not True', value: 2 },
@@ -212,6 +233,7 @@ export const questions = [
   {
     num: '22',
     question: 'Steals from home, school or elsewhere',
+    studentQuestion: "I take things that are not mine from home, school or elsewhere",
     category: 'conduct_problems',
     options: [
       { label: 'Not True', value: 0 },
@@ -222,6 +244,7 @@ export const questions = [
   {
     num: '23',
     question: 'Gets along better with adults than with other youth',
+    studentQuestion: "I get along better with adults than with people my own age",
     category: 'peer_problems',
     options: [
       { label: 'Not True', value: 0 },
@@ -232,6 +255,7 @@ export const questions = [
   {
     num: '24',
     question: 'Many fears, easily scared',
+    studentQuestion: "I have many fears, I am easily scared",
     category: 'emotional',
     options: [
       { label: 'Not True', value: 0 },
@@ -242,6 +266,7 @@ export const questions = [
   {
     num: '25',
     question: 'Good attention span, sees work through to the end',
+    studentQuestion: "I finish the work I'm doing. My attention is good",
     category: 'hyperactivity',
     options: [
       { label: 'Not True', value: 2 },

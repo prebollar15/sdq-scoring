@@ -95,6 +95,7 @@ function Form() {
             question={question}
             onChange={handleChange}
             value={answers[question.question]}
+            profile={profile}
             isError={showErrors && !isQuestionAnswered(question)}
           />
         ))}
