@@ -52,4 +52,8 @@ src/
 
 ## SDQ copyright
 
-The SDQ questionnaire text is copyrighted by Youthinmind and is not covered by any licence on this code. Youthinmind does not allow electronic versions of the SDQ to be created or distributed without their prior authorisation. See [sdqinfo.org](https://sdqinfo.org/) for the questionnaire, scoring guidance and the terms of use.
+The SDQ questionnaire text is copyrighted by Youthinmind and is not covered by this project's licence. Youthinmind does not allow electronic versions of the SDQ to be created or distributed without their prior authorisation. See [sdqinfo.org](https://sdqinfo.org/) for the questionnaire, scoring guidance and the terms of use.
+
+## License
+
+The app code is released under the [MIT License](LICENSE). The MIT license covers the code only, not the SDQ questionnaire text (see above).
