@@ -31,8 +31,8 @@ jobs:
           path: build
           retention-days: 7
 
-  # Publishes the tested build to the gh-pages branch, the same branch
-  # `npm run deploy` pushes to, so the GitHub Pages settings stay as they are.
+  # Publishes the tested build to the gh-pages branch, which GitHub Pages
+  # already serves, so the Pages settings stay as they are.
   deploy:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

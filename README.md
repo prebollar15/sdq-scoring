@@ -36,7 +36,7 @@ The tests cover the scoring logic, the item data (scale mapping and reverse-scor
 
 GitHub Actions (`.github/workflows/test.yml`) runs the tests and the build on every pull request and every push to `main`. After a push or merge to `main` passes, the build is published to the `gh-pages` branch, which serves the live site.
 
-`npm run deploy` still works as a manual fallback: it builds and pushes `build/` to `gh-pages`.
+There is no manual deploy step: to redeploy, re-run the workflow on `main` from the Actions tab.
 
 ## Project structure
 
